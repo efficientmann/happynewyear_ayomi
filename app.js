@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const entrance=$('entrance'),openButton=$('openButton'),reveal=$('reveal');
 let gift=null;
+const shortLinkBox={"iv":"QuMYjA26h1hYyzqB","data":"gFW_GTCtt38iTN2qCWteaYLK70CHY6-IfbZiMpBAdv9diJQuK6_ytNdU4aWmSmMY"};
 function decode(value){let b=value.replace(/-/g,'+').replace(/_/g,'/');return Uint8Array.from(atob(b.padEnd(Math.ceil(b.length/4)*4,'=')),c=>c.charCodeAt(0))}
 function apply(data){
  $('entryTitle').textContent=data.name+', a little something for you.';
@@ -16,9 +17,14 @@ function apply(data){
 }
 async function unlock(){
  const raw=location.hash.slice(1);
- if(!/^[A-Za-z0-9_-]{43}$/.test(raw))return;
+ if(!/^(?:[A-Za-z0-9_-]{22}|[A-Za-z0-9_-]{43})$/.test(raw))return;
  try{
-  const key=await crypto.subtle.importKey('raw',decode(raw),{name:'AES-GCM'},false,['decrypt']);
+  let keyBytes=decode(raw);
+  if(raw.length===22){
+   const linkKey=await crypto.subtle.importKey('raw',keyBytes,{name:'AES-GCM'},false,['decrypt']);
+   keyBytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(shortLinkBox.iv)},linkKey,decode(shortLinkBox.data)));
+  }
+  const key=await crypto.subtle.importKey('raw',keyBytes,{name:'AES-GCM'},false,['decrypt']);
   const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(window.SEALED_GIFT.iv)},key,decode(window.SEALED_GIFT.data));
   gift=JSON.parse(new TextDecoder().decode(plaintext));apply(gift);
  }catch(error){$('entryIntro').textContent='This is a sealed gift. Ask the sender for the complete link.'}
