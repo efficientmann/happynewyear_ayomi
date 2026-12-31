@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="A little New Year's surprise.">
+<title>Happy New Year · 2027</title>
+<link rel="stylesheet" href="style.css">
+<script src="gift.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="gift">
+<section id="entrance" class="entrance">
+<div class="year" aria-hidden="true">2027</div>
+<div class="entrance-inner">
+<p class="date">01 . 01 . 2027</p>
+<div class="envelope" aria-hidden="true">
+<svg viewBox="0 0 220 158" role="presentation">
+<defs><linearGradient id="paper" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#252320"/><stop offset=".55" stop-color="#131210"/><stop offset="1" stop-color="#0a0a09"/></linearGradient><linearGradient id="edge" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e9c995"/><stop offset=".52" stop-color="#806338"/><stop offset="1" stop-color="#d5b477"/></linearGradient></defs>
+<rect x="7" y="25" width="206" height="123" fill="url(#paper)" stroke="url(#edge)" stroke-width="1.2" rx="3"/>
+<path d="M8 146 L87 89 M212 146 L133 89" stroke="#b4925d" stroke-opacity=".4" fill="none"/>
+<path class="flap" d="M7 28 L110 99 L213 28" fill="#1d1b16" stroke="url(#edge)" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="110" cy="96" r="19.5" fill="#15120c" stroke="#a77e48" stroke-width="1.2"/>
+<path d="M110 102 C95 93 104 84 110 91 C116 84 125 93 110 102Z" fill="#d8ba82"/>
+</svg>
+</div>
+<h1 id="entryTitle">A little something for you.</h1>
+<p id="entryIntro">Open the complete gift link to see your surprise.</p>
+<button id="openButton" type="button" hidden>Open it <span aria-hidden="true">♡</span></button>
+</div>
+<div class="bottom-line" aria-hidden="true"></div>
+</section>
+<section id="reveal" class="reveal" hidden>
+<div class="reveal-layout">
+<div class="portrait-wrap">
+<figure class="portrait-frame"><img id="portrait" alt="" decoding="async"><span aria-hidden="true" class="photo-glow"></span></figure>
+<p class="photo-caption" id="photoCaption"></p>
+</div>
+<article class="note">
+<p class="date">HAPPY NEW YEAR · 2027</p>
+<h2 id="heading" tabindex="-1"></h2>
+<div class="rule" aria-hidden="true"></div>
+<div id="lines" class="lines"></div>
+<p id="finish" class="finish"></p>
+<p id="signature" class="signature"></p>
+<button id="closeButton" type="button" class="close">Close letter</button>
+</article>
+</div>
+</section>
+</main>
+<noscript><p class="fallback">Open the link in a browser with JavaScript enabled.</p></noscript>
+</body></html>
